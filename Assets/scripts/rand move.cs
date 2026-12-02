@@ -126,6 +126,18 @@ public class randmove : MonoBehaviour
             playerrb.AddRelativeForce(Vector3.back * pspeed);
         }
     }
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("boom"))
+        {
+            Debug.Log("hit");
+            healtht = healtht - 5;
+            if (healtht <= 0)
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
 
 
 

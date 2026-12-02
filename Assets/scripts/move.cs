@@ -3,6 +3,7 @@ using TMPro;
 
 public class move : MonoBehaviour
 {
+    public GameObject explode;
     public float checkRad = 1.5f;
     public LayerMask Default;
     private Vector2 direct = Vector2.up;
@@ -55,7 +56,10 @@ public class move : MonoBehaviour
         }
         if(Input.GetKeyDown(KeyCode.Q))
         {
-            
+            Vector2 spawnPos = (Vector2)transform.position + direct * 1.5f;
+            GameObject explod = Instantiate(explode, spawnPos, Quaternion.identity);
+            Physics2D.IgnoreCollision(explod.GetComponent<Collider2D>(), GetComponent<Collider2D>());
+            Destroy(explod, 6f);
         }
         if(Input.GetKeyDown(KeyCode.E))
         {

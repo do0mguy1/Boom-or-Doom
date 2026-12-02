@@ -9,6 +9,7 @@ TagManager:
   - hurt
   - sword
   - nohit
+  - boom
   layers:
   - Default
   - TransparentFX
